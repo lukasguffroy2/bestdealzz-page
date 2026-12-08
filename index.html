@@ -1,217 +1,558 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl-BE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Best Dealzz — Actuele Amazon-deals</title>
-<meta name="description" content="De beste Amazon.nl-deals met korting, dagelijks bijgewerkt.">
+<title>Best Dealzz — de beste Amazon-deals van vandaag in België</title>
+<meta name="description" content="40 lopende Amazon-deals, gemiddeld 34% korting. Elke 6 uur automatisch bijgewerkt. Bestellen gewoon via Amazon België.">
+<link rel="canonical" href="https://lukasguffroy2.github.io/bestdealzz-page/">
+<meta name="theme-color" content="#15120f">
+<meta property="og:site_name" content="Best Dealzz">
+<meta property="og:title" content="Best Dealzz — de beste Amazon-deals van vandaag in België">
+<meta property="og:description" content="40 lopende Amazon-deals, gemiddeld 34% korting. Elke 6 uur automatisch bijgewerkt. Bestellen gewoon via Amazon België.">
+<meta property="og:image" content="https://m.media-amazon.com/images/I/71ve14i72NL._AC_SL1000_.jpg">
+<meta property="og:url" content="https://lukasguffroy2.github.io/bestdealzz-page/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%2252%22%20height%3D%2244%22%20rx%3D%229%22%20fill%3D%22%23ffd31a%22%20stroke%3D%22%2315120f%22%20stroke-width%3D%225%22%20transform%3D%22rotate(-8%2032%2032)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%20Black%2CArial%22%20font-weight%3D%22900%22%20font-size%3D%2226%22%20text-anchor%3D%22middle%22%20fill%3D%22%2315120f%22%3E%25%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Best Dealzz" href="feed.xml">
-<style>
-  :root { --bg:#0f1115; --card:#1a1d24; --accent:#ff6a00; --accent2:#ff2e63; --text:#f3f4f6; --muted:#9aa0aa; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding:20px 14px 60px; }
-  header { text-align:center; max-width:680px; margin:8px auto 26px; }
-  .logo { font-weight:900; font-size:30px; letter-spacing:.5px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .tag { color:var(--muted); font-size:14px; margin-top:6px; }
-  .grid { max-width:680px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .card { background:var(--card); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; position:relative; display:flex; flex-direction:column; transition:transform .12s ease; border:1px solid #23262e; }
-  .card:active { transform:scale(.98); }
-  .badge { position:absolute; top:10px; left:10px; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; font-weight:800; font-size:13px; padding:4px 9px; border-radius:999px; z-index:2; }
-  .imgwrap { background:#fff; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:10px; }
-  .imgwrap img { max-width:100%; max-height:100%; object-fit:contain; }
-  .info { padding:11px 12px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .title { font-size:13.5px; line-height:1.35; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .price { margin-top:auto; }
-  .rate { color:#ffd166; font-size:12.5px; font-weight:700; }
-  .rcount { color:var(--muted); font-weight:400; }
-  .old { color:var(--muted); text-decoration:line-through; font-size:13px; margin-right:5px; }
-  .new { color:var(--accent); font-weight:800; font-size:17px; }
-  .checkprice { color:var(--accent); font-weight:700; font-size:13.5px; }
-  .btn { background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; text-align:center; font-weight:700; font-size:13px; padding:9px; border-radius:10px; margin-top:4px; }
-  .urgency { max-width:680px; margin:0 auto 18px; text-align:center; color:#ffd8ba; font-size:13px; background:#2a1a10; border:1px solid #4a2c15; border-radius:10px; padding:8px 12px; }
-  .hero { max-width:680px; margin:0 auto 26px; }
-  .heroTitle { font-size:17px; font-weight:800; margin-bottom:10px; }
-  .heroGrid { grid-template-columns:1fr 1fr; }
-  .card.featured { border:2px solid var(--accent); box-shadow:0 0 18px rgba(255,106,0,.25); }
-  .reeltag { position:absolute; top:10px; right:10px; background:#111; color:#fff; font-weight:700; font-size:11px; padding:4px 8px; border-radius:999px; z-index:2; border:1px solid var(--accent); }
-  .sectionTitle { max-width:680px; margin:0 auto 10px; font-size:15px; font-weight:800; color:var(--muted); }
-  footer { max-width:680px; margin:30px auto 0; text-align:center; color:var(--muted); font-size:11.5px; line-height:1.6; }
-  @media(min-width:520px){ .grid{grid-template-columns:1fr 1fr 1fr;} .heroGrid{grid-template-columns:1fr 1fr;} }
-</style>
 </head>
 <body>
-  <header>
-    <div class="logo">BEST DEALZZ</div>
-    <div class="tag">🔥 De beste Amazon-deals — dagelijks bijgewerkt</div>
-  </header>
-  <div class="urgency">⏳ Deals wisselen elke dag — op = op</div>
-  
-  
-  <main class="grid">
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Elke 6 uur nieuwe deals</span><span>Alleen Amazon België</span><span>Korting zoals Amazon ze toont</span><span>Bestellen en retour gewoon via Amazon</span><span>Verlopen deals verdwijnen vanzelf</span><span>Elke 6 uur nieuwe deals</span><span>Alleen Amazon België</span><span>Korting zoals Amazon ze toont</span><span>Bestellen en retour gewoon via Amazon</span><span>Verlopen deals verdwijnen vanzelf</span></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">Best Deal<b>zz</b></a>
+  <label class="search"><span class="sr">Zoek een deal</span><svg viewBox="0 0 24 24" fill="none" stroke="#15120f" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Zoek: airfryer, lego, oordopjes…" autocomplete="off"></label>
+</div></header>
+<main>
+<section class="hero wrap">
+  <div>
+  <h1>Vandaag <em>40 deals</em> tot 63% goedkoper.</h1>
+  <p>We scannen Amazon België elke 6 uur en houden enkel de deals over met korting. Jij klikt door en bestelt gewoon bij Amazon.</p>
+  <div class="stats">
+    <span class="stat live">Bijgewerkt om <strong>15:54</strong></span>
+    <span class="stat">Gemiddeld <strong>-34%</strong></span>
+    <span class="stat">Levering in <strong>België</strong></span>
+  </div>
+  </div>
+  <div class="spot"><article class="card" data-cat="audio" data-disc="60" data-price="51.99" data-rating="4" data-rank="0" data-q="amazon echo dot max, alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub" style="--i:0">
+  <div class="sticker"><small>Deal</small>-60%</div>
+  <div class="img"><img loading="eager" src="https://m.media-amazon.com/images/I/71ve14i72NL._AC_SL1000_.jpg" alt="Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,0 · 4.353 reviews</div>
+    <div class="prices"><span class="now">€51,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0DKLDMHYB?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0DKLDMHYB.html">Meer info</a>
+  </div>
+</article></div>
+</section>
 
-    <a class="card " href="https://www.amazon.com.be/dp/B0DKLDMHYB?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-60%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/71ve14i72NL._AC_SL1000_.jpg" alt="Amazon Echo Dot Max (nieuwste generatie), Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub, Amethist"></div>
-      <div class="info">
-        <div class="title">Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub</div><div class="rate">⭐ 4,0/5 <span class="rcount">(4.353)</span></div>
-        <div class="price"><span class="new">€51,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0DKLFHZDH?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-60%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/71imtTuTXFL._AC_SL1000_.jpg" alt="Amazon Echo Dot Max (nieuwste generatie), Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub, Grafiet"></div>
-      <div class="info">
-        <div class="title">Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub</div><div class="rate">⭐ 4,0/5 <span class="rcount">(4.353)</span></div>
-        <div class="price"><span class="new">€51,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0C2S2J7JP?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-63%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/61uqkFm990L._AC_SL1000_.jpg" alt="Amazon Echo Spot, slimme wekker met levendig geluid + Alexa, Zwart"></div>
-      <div class="info">
-        <div class="title">Amazon Echo Spot, slimme wekker met levendig geluid + Alexa</div><div class="rate">⭐ 4,6/5 <span class="rcount">(23.863)</span></div>
-        <div class="price"><span class="new">€44,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B09B8RF4PY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-63%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/71qlW7ugdDL._AC_SL1000_.jpg" alt="Echo Dot (model 2022) | Krachtig, levendig geluid – Wifi en Bluetooth-luidspreker met Alexa | Blauw"></div>
-      <div class="info">
-        <div class="title">Echo Dot, Krachtig, levendig geluid, Wifi en Bluetooth-luidspreker met Alexa</div><div class="rate">⭐ 4,4/5 <span class="rcount">(196.676)</span></div>
-        <div class="price"><span class="new">€32,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B09B8X9RGM?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-63%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/71j4Y+WCdGL._AC_SL1000_.jpg" alt="Echo Dot (model 2022) | Krachtig, levendig geluid – Wifi en Bluetooth-luidspreker met Alexa | Antraciet"></div>
-      <div class="info">
-        <div class="title">Echo Dot, Krachtig, levendig geluid, Wifi en Bluetooth-luidspreker met Alexa, Antraciet</div><div class="rate">⭐ 4,4/5 <span class="rcount">(196.676)</span></div>
-        <div class="price"><span class="new">€32,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0GJSLTZK3?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-52%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/61AVz1Oy8NL._AC_SL1000_.jpg" alt="roborock F25 GT Gen 2 Set droog- en natstofzuiger, plat 180° | 20.000 Pa, 90 °C hoge temperatuur zelfreiniging met zelfdrogend, anti-klitborstel, geoptimaliseerde wielen"></div>
-      <div class="info">
-        <div class="title">roborock F25 GT Gen 2 Set droog- en natstofzuiger, plat 180°, 20.000 Pa</div><div class="rate">⭐ 4,4/5 <span class="rcount">(311)</span></div>
-        <div class="price"><span class="new">€149,00</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B07D8W7BWL?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-50%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/81Rjt7V1hhL._AC_SL1000_.jpg" alt="DANISH ENDURANCE Wandelsokken van merinowol, set van 3 of 5 stuks | Warme en thermische wandelsokken van merinowol, met dikke voering, anti-blaren, voor de winter, uniseks"></div>
-      <div class="info">
-        <div class="title">DANISH ENDURANCE Wandelsokken van merinowol, set van 3 of 5 stuks</div><div class="rate">⭐ 4,4/5 <span class="rcount">(41.358)</span></div>
-        <div class="price"><span class="new">€21,95</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0744KQ59K?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-45%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/81Hi2FJmX1L._AC_SL1000_.jpg" alt="DANISH ENDURANCE Wandelsokken, set van 3 of 5, eikenbruin, 39-42 | Wandelsokken van merinowol, warm en thermisch, met dikke vulling, anti-blaren, voor de winter, uniseks"></div>
-      <div class="info">
-        <div class="title">DANISH ENDURANCE Wandelsokken, set van 3 of 5, eikenbruin, Wandelsokken van merinowol</div><div class="rate">⭐ 4,4/5 <span class="rcount">(41.358)</span></div>
-        <div class="price"><span class="new">€21,95</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0DTHMCY1J?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-38%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/71AIw6SGMLL._AC_SL1000_.jpg" alt="ARKOCHIC Lichtsnoer, 30 m, gordijn, Kerstmis, buiten, warm wit | Led-lichtketting voor ramen, 8 modi, waterdicht, kerstdecoratie, voor huis, bruiloft, balkon, slaapkamer, tuin, terras, feest"></div>
-      <div class="info">
-        <div class="title">ARKOCHIC Lichtsnoer, 30 m, gordijn, Kerstmis, buiten, warm wit</div><div class="rate">⭐ 4,4/5 <span class="rcount">(970)</span></div>
-        <div class="price"><span class="new">€49,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0F9NH3SM5?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-32%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/81xCtbaJqRL._AC_SL1000_.jpg" alt="IJstactiet Lichtsnoer voor buiten, 12 m, 400 leds, warm wit | 8 modi, IP44, kerstverlichting voor buiten, balkon, dakrand, binnenplaats"></div>
-      <div class="info">
-        <div class="title">IJstactiet Lichtsnoer voor buiten, 12 m, 400 leds, warm wit, 8 modi</div><div class="rate">⭐ 4,3/5 <span class="rcount">(167)</span></div>
-        <div class="price"><span class="new">€19,70</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0HBXJCTNX?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-31%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/81tWC2etX8L._AC_SL1000_.jpg" alt="Sterrenhemelprojector, Plug-and-Play HD Star Projector met 13 filmschijven, 360° rotatie, USB-voeding, nachtlampje met kleurverloop, sterrenstelselprojector, voor kamerdecoratie"></div>
-      <div class="info">
-        <div class="title">Sterrenhemelprojector, Plug-and-Play HD Star Projector met 13 filmschijven, 360° rotatie</div><div class="rate">⭐ 3,8/5 <span class="rcount">(60)</span></div>
-        <div class="price"><span class="new">€19,28</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0B56VDYKY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-30%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/81b0VLl3Y6L._AC_SL1000_.jpg" alt="Meision Led-lichtketting voor buiten, met timer, 8 modi, geheugenfunctie, IP44, waterdicht, voor kerstdecoratie, feest, bruiloft, 30 m, 300 leds, warm wit"></div>
-      <div class="info">
-        <div class="title">Meision Led-lichtketting voor buiten, met timer, 8 modi, geheugenfunctie, waterdicht</div><div class="rate">⭐ 4,5/5 <span class="rcount">(496)</span></div>
-        <div class="price"><span class="new">€14,07</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0DTQF1MQT?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-52%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/61wl9r6y+vL._AC_SL1000_.jpg" alt="Amazon Echo Show 8 (nieuwste generatie), kleurrijk HD-scherm van 8,7 inch met ruimtelijke audio en Alexa, Grafiet"></div>
-      <div class="info">
-        <div class="title">Amazon Echo Show 8, kleurrijk HD-scherm van 8, Grafiet</div>
-        <div class="price"><span class="new">€104,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B09B2R276Z?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-48%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/51u7P7NKlgL._AC_SL1000_.jpg" alt="Echo Show 5 (nieuwste generatie) | Slim scherm en wekker met beter geluid | Cloud Blue"></div>
-      <div class="info">
-        <div class="title">Echo Show 5, Slim scherm en wekker met beter geluid, Cloud Blue</div>
-        <div class="price"><span class="new">€61,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B0H6GGGWNK?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-40%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/610iqiVzr9L._AC_SL1000_.jpg" alt="Trust Velora ID-kaartlezer eID/DNIe 4.0 / eDowod/CIE | USB-C &amp; USB-A, voldoet aan ISO 7816 klasse A/B/C, antislipvoeten, 100 cm kabel, Windows/Mac"></div>
-      <div class="info">
-        <div class="title">Trust Velora ID-kaartlezer eID/DNIe 4.0 / eDowod/CIE, USB-C &amp; USB-A</div>
-        <div class="price"><span class="new">€8,99</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-
-    <a class="card " href="https://www.amazon.com.be/dp/B07FM9ZQ4B?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">
-      <div class="badge">-40%</div>
-      <div class="imgwrap"><img loading="lazy" src="https://m.media-amazon.com/images/I/61H1c-iG-qL._AC_SL1000_.jpg" alt="Nespresso De'Longhi Essenza Mini koffiezetapparaat met capsules, zwart | Compatibele capsules Nespresso Original, druk 19 bar, welkomstset inbegrepen, compact ontwerp"></div>
-      <div class="info">
-        <div class="title">Nespresso De'Longhi Essenza Mini koffiezetapparaat met capsules</div>
-        <div class="price"><span class="new">€59,23</span></div>
-        <div class="btn">Bekijk op Amazon →</div>
-      </div>
-    </a>
-  </main>
-  <footer>
-    Bijgewerkt: 8 december 2026 om 12:00<br>
-    #advertentie · Als Amazon-partner verdien ik aan kwalificerende aankopen.
-  </footer>
+<div class="bar"><div class="wrap">
+  <div class="chips" role="group" aria-label="Categorie"><button class="chip" type="button" data-cat="all" aria-pressed="true">Alles<span>40</span></button><button class="chip" type="button" data-cat="kerst" aria-pressed="false">Kerst &amp; cadeaus<span>6</span></button><button class="chip" type="button" data-cat="tech" aria-pressed="false">Tech<span>6</span></button><button class="chip" type="button" data-cat="wonen" aria-pressed="false">Wonen<span>6</span></button><button class="chip" type="button" data-cat="overig" aria-pressed="false">Overig<span>6</span></button><button class="chip" type="button" data-cat="audio" aria-pressed="false">Audio<span>5</span></button><button class="chip" type="button" data-cat="huishouden" aria-pressed="false">Huishouden<span>3</span></button><button class="chip" type="button" data-cat="sport" aria-pressed="false">Sport &amp; buiten<span>3</span></button><button class="chip" type="button" data-cat="dier" aria-pressed="false">Huisdieren<span>2</span></button><button class="chip" type="button" data-cat="keuken" aria-pressed="false">Keuken<span>1</span></button><button class="chip" type="button" data-cat="verzorging" aria-pressed="false">Verzorging<span>1</span></button><button class="chip" type="button" data-cat="tuin" aria-pressed="false">Tuin &amp; klussen<span>1</span></button></div>
+  <label><span class="sr">Sorteren</span><select id="sort" class="sort">
+    <option value="pop">Aanraders</option><option value="disc">Grootste korting</option><option value="price">Laagste prijs</option><option value="rating">Beste reviews</option>
+  </select></label>
+</div></div>
+<section class="wrap">
+  <div class="sec-h"><h2>Alle lopende deals</h2><small id="count">40 deals</small></div>
+  <div id="deals" class="grid">
+<article class="card" data-cat="audio" data-disc="60" data-price="51.99" data-rating="4" data-rank="0" data-q="amazon echo dot max, alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub" style="--i:0">
+  <div class="sticker"><small>Deal</small>-60%</div>
+  <div class="img"><img loading="eager" src="https://m.media-amazon.com/images/I/71ve14i72NL._AC_SL1000_.jpg" alt="Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Amazon Echo Dot Max, Alexa-speaker met kamervullend geluid, ingebouwde smarthome-hub</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,0 · 4.353 reviews</div>
+    <div class="prices"><span class="now">€51,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0DKLDMHYB?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0DKLDMHYB.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="audio" data-disc="63" data-price="44.99" data-rating="4.6" data-rank="1" data-q="amazon echo spot, slimme wekker met levendig geluid + alexa" style="--i:1">
+  <div class="sticker"><small>Deal</small>-63%</div>
+  <div class="img"><img loading="eager" src="https://m.media-amazon.com/images/I/61uqkFm990L._AC_SL1000_.jpg" alt="Amazon Echo Spot, slimme wekker met levendig geluid + Alexa" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Amazon Echo Spot, slimme wekker met levendig geluid + Alexa</h3>
+    <div class="rate"><b aria-hidden="true">★★★★★</b> 4,6 · 23.863 reviews</div>
+    <div class="prices"><span class="now">€44,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0C2S2J7JP?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0C2S2J7JP.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="audio" data-disc="63" data-price="32.99" data-rating="4.4" data-rank="2" data-q="echo dot, krachtig, levendig geluid, wifi en bluetooth-luidspreker met alexa" style="--i:2">
+  <div class="sticker"><small>Deal</small>-63%</div>
+  <div class="img"><img loading="eager" src="https://m.media-amazon.com/images/I/71qlW7ugdDL._AC_SL1000_.jpg" alt="Echo Dot, Krachtig, levendig geluid, Wifi en Bluetooth-luidspreker met Alexa" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Echo Dot, Krachtig, levendig geluid, Wifi en Bluetooth-luidspreker met Alexa</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 196.676 reviews</div>
+    <div class="prices"><span class="now">€32,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B09B8RF4PY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B09B8RF4PY.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="huishouden" data-disc="52" data-price="149" data-rating="4.4" data-rank="3" data-q="roborock f25 gt gen 2 set droog- en natstofzuiger, plat 180°, 20.000 pa" style="--i:3">
+  <div class="sticker"><small>Deal</small>-52%</div>
+  <div class="img"><img loading="eager" src="https://m.media-amazon.com/images/I/61AVz1Oy8NL._AC_SL1000_.jpg" alt="roborock F25 GT Gen 2 Set droog- en natstofzuiger, plat 180°, 20.000 Pa" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Huishouden</div>
+    <h3>roborock F25 GT Gen 2 Set droog- en natstofzuiger, plat 180°, 20.000 Pa</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 311 reviews</div>
+    <div class="prices"><span class="now">€149,00</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0GJSLTZK3?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0GJSLTZK3.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="sport" data-disc="50" data-price="21.95" data-rating="4.4" data-rank="4" data-q="danish endurance wandelsokken van merinowol, set van 3 of 5 stuks" style="--i:4">
+  <div class="sticker"><small>Deal</small>-50%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81Rjt7V1hhL._AC_SL1000_.jpg" alt="DANISH ENDURANCE Wandelsokken van merinowol, set van 3 of 5 stuks" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Sport &amp; buiten</div>
+    <h3>DANISH ENDURANCE Wandelsokken van merinowol, set van 3 of 5 stuks</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 41.358 reviews</div>
+    <div class="prices"><span class="now">€21,95</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B07D8W7BWL?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B07D8W7BWL.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="audio" data-disc="48" data-price="54.99" data-rating="4.4" data-rank="5" data-q="amazon echo dot, compacte smart speaker met briljant geluid en smarthome-hub" style="--i:5">
+  <div class="sticker"><small>Deal</small>-48%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61ncoTPcO4L._AC_SL1000_.jpg" alt="Amazon Echo Dot, compacte smart speaker met briljant geluid en smarthome-hub" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Amazon Echo Dot, compacte smart speaker met briljant geluid en smarthome-hub</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 197 reviews</div>
+    <div class="prices"><span class="now">€54,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0GMKJ31QC?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0GMKJ31QC.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="sport" data-disc="45" data-price="21.95" data-rating="4.4" data-rank="6" data-q="danish endurance wandelsokken, set van 3 of 5, eikenbruin, wandelsokken van merinowol" style="--i:6">
+  <div class="sticker"><small>Deal</small>-45%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81Hi2FJmX1L._AC_SL1000_.jpg" alt="DANISH ENDURANCE Wandelsokken, set van 3 of 5, eikenbruin, Wandelsokken van merinowol" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Sport &amp; buiten</div>
+    <h3>DANISH ENDURANCE Wandelsokken, set van 3 of 5, eikenbruin, Wandelsokken van merinowol</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 41.358 reviews</div>
+    <div class="prices"><span class="now">€21,95</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0744KQ59K?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0744KQ59K.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="38" data-price="49.99" data-rating="4.4" data-rank="7" data-q="arkochic lichtsnoer, 30 m, gordijn, kerstmis, buiten, warm wit" style="--i:7">
+  <div class="sticker"><small>Deal</small>-38%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71AIw6SGMLL._AC_SL1000_.jpg" alt="ARKOCHIC Lichtsnoer, 30 m, gordijn, Kerstmis, buiten, warm wit" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>ARKOCHIC Lichtsnoer, 30 m, gordijn, Kerstmis, buiten, warm wit</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 970 reviews</div>
+    <div class="prices"><span class="now">€49,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0DTHMCY1J?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0DTHMCY1J.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="38" data-price="148.73" data-rating="4.4" data-rank="8" data-q="garmin vívoactive 5, gps-smartwatch voor sport en gezondheid, marineblauw" style="--i:8">
+  <div class="sticker"><small>Deal</small>-38%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51m1dKJGhkL._AC_SL1000_.jpg" alt="Garmin vívoactive 5, GPS-smartwatch voor sport en gezondheid, marineblauw" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>Garmin vívoactive 5, GPS-smartwatch voor sport en gezondheid, marineblauw</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 12.921 reviews</div>
+    <div class="prices"><span class="now">€148,73</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0CG6LLQX3?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0CG6LLQX3.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="32" data-price="19.7" data-rating="4.3" data-rank="9" data-q="ijstactiet lichtsnoer voor buiten, 12 m, 400 leds, warm wit, 8 modi" style="--i:9">
+  <div class="sticker"><small>Deal</small>-32%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81xCtbaJqRL._AC_SL1000_.jpg" alt="IJstactiet Lichtsnoer voor buiten, 12 m, 400 leds, warm wit, 8 modi" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>IJstactiet Lichtsnoer voor buiten, 12 m, 400 leds, warm wit, 8 modi</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,3 · 167 reviews</div>
+    <div class="prices"><span class="now">€19,70</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0F9NH3SM5?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0F9NH3SM5.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="31" data-price="19.28" data-rating="3.8" data-rank="10" data-q="sterrenhemelprojector, plug-and-play hd star projector met 13 filmschijven, 360° rotatie" style="--i:10">
+  <div class="sticker"><small>Deal</small>-31%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81tWC2etX8L._AC_SL1000_.jpg" alt="Sterrenhemelprojector, Plug-and-Play HD Star Projector met 13 filmschijven, 360° rotatie" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>Sterrenhemelprojector, Plug-and-Play HD Star Projector met 13 filmschijven, 360° rotatie</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 3,8 · 60 reviews</div>
+    <div class="prices"><span class="now">€19,28</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0HBXJCTNX?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0HBXJCTNX.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="sport" data-disc="31" data-price="59.99" data-rating="4.1" data-rank="11" data-q="kefitevd waterdichte fleecejas voor heren, winter, warm, skiën, waterdicht, outdoor" style="--i:11">
+  <div class="sticker"><small>Deal</small>-31%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81GwxMTZ8rL._AC_SL1000_.jpg" alt="KEFITEVD Waterdichte fleecejas voor heren, winter, warm, skiën, waterdicht, outdoor" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Sport &amp; buiten</div>
+    <h3>KEFITEVD Waterdichte fleecejas voor heren, winter, warm, skiën, waterdicht, outdoor</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,1 · 7.001 reviews</div>
+    <div class="prices"><span class="now">€59,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0B93YW9V3?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0B93YW9V3.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="30" data-price="14.07" data-rating="4.5" data-rank="12" data-q="meision led-lichtketting voor buiten, met timer, 8 modi, geheugenfunctie, waterdicht" style="--i:12">
+  <div class="sticker"><small>Deal</small>-30%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81b0VLl3Y6L._AC_SL1000_.jpg" alt="Meision Led-lichtketting voor buiten, met timer, 8 modi, geheugenfunctie, waterdicht" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>Meision Led-lichtketting voor buiten, met timer, 8 modi, geheugenfunctie, waterdicht</h3>
+    <div class="rate"><b aria-hidden="true">★★★★★</b> 4,5 · 496 reviews</div>
+    <div class="prices"><span class="now">€14,07</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0B56VDYKY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0B56VDYKY.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="30" data-price="41.79" data-rating="4.3" data-rank="13" data-q="nekteck nekteck shiatsu nek- en rugmassage" style="--i:12">
+  <div class="sticker"><small>Deal</small>-30%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71i9CgTPU0L._AC_SL1000_.jpg" alt="Nekteck Nekteck Shiatsu nek- en rugmassage" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>Nekteck Nekteck Shiatsu nek- en rugmassage</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,3 · 61.305 reviews</div>
+    <div class="prices"><span class="now">€41,79</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B01BZOKLOO?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B01BZOKLOO.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="28" data-price="25.99" data-rating="4.6" data-rank="14" data-q="dreamzie dekbed, 4 seizoenen, licht zomerdekbed + tussenseizoen dekbed = warm winterdekbed" style="--i:12">
+  <div class="sticker"><small>Deal</small>-28%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71osLF3NrgL._AC_SL1000_.jpg" alt="Dreamzie Dekbed, 4 seizoenen, licht zomerdekbed + tussenseizoen dekbed = warm winterdekbed" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>Dreamzie Dekbed, 4 seizoenen, licht zomerdekbed + tussenseizoen dekbed = warm winterdekbed</h3>
+    <div class="rate"><b aria-hidden="true">★★★★★</b> 4,6 · 608 reviews</div>
+    <div class="prices"><span class="now">€25,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0D7MHSZDN?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0D7MHSZDN.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="huishouden" data-disc="28" data-price="99.97" data-rating="4.3" data-rank="15" data-q="rowenta x-pert 6.60 rh6836eo draadloze stofzuiger, probleemloze reiniging" style="--i:12">
+  <div class="sticker"><small>Deal</small>-28%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61Ict-R8roL._AC_SL1000_.jpg" alt="Rowenta X-PERT 6.60 RH6836EO Draadloze stofzuiger, probleemloze reiniging" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Huishouden</div>
+    <h3>Rowenta X-PERT 6.60 RH6836EO Draadloze stofzuiger, probleemloze reiniging</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,3 · 10.798 reviews</div>
+    <div class="prices"><span class="now">€99,97</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0D9PQD5V4?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0D9PQD5V4.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="27" data-price="12.38" data-rating="4.5" data-rank="16" data-q="set van 2 lichtsnoeren op batterijen met timer, lichtketting op batterijen, 8 modi" style="--i:12">
+  <div class="sticker"><small>Deal</small>-27%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81oVg1VpAbL._AC_SL1000_.jpg" alt="Set van 2 lichtsnoeren op batterijen met timer, lichtketting op batterijen, 8 modi" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>Set van 2 lichtsnoeren op batterijen met timer, lichtketting op batterijen, 8 modi</h3>
+    <div class="rate"><b aria-hidden="true">★★★★★</b> 4,5 · 402 reviews</div>
+    <div class="prices"><span class="now">€12,38</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0B5MP6CK4?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0B5MP6CK4.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="21" data-price="794.19" data-rating="4.5" data-rank="17" data-q="lego star wars death star 75419, set voor volwassenen, interactief verzamelaarsmodel" style="--i:12">
+  <div class="sticker"><small>Deal</small>-21%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81V0SUhUfRL._AC_SL1000_.jpg" alt="LEGO Star Wars Death Star 75419, Set voor volwassenen, interactief verzamelaarsmodel" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>LEGO Star Wars Death Star 75419, Set voor volwassenen, interactief verzamelaarsmodel</h3>
+    <div class="rate"><b aria-hidden="true">★★★★★</b> 4,5 · 128 reviews</div>
+    <div class="prices"><span class="now">€794,19</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0FPXFMGVT?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0FPXFMGVT.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="20" data-price="79.98" data-rating="4.4" data-rank="18" data-q="unbon verwarmd vest voor heren, verwarmde jas met usb-batterij 10.000 mah, mouwloos" style="--i:12">
+  <div class="sticker"><small>Deal</small>-20%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71y-q35imUL._AC_SL1000_.jpg" alt="UNBON Verwarmd vest voor heren, verwarmde jas met USB-batterij 10.000 mAh, mouwloos" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>UNBON Verwarmd vest voor heren, verwarmde jas met USB-batterij 10.000 mAh, mouwloos</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,4 · 52 reviews</div>
+    <div class="prices"><span class="now">€79,98</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0HCZLT597?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0HCZLT597.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="20" data-price="34.29" data-rating="4.3" data-rank="19" data-q="brelley shiatsu massagekussen met verwarmingsfunctie, met 3d-roterende massagekoppen" style="--i:12">
+  <div class="sticker"><small>Deal</small>-20%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/813sCRUKhGL._AC_SL1000_.jpg" alt="Brelley Shiatsu massagekussen met verwarmingsfunctie, Met 3D-roterende massagekoppen" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>Brelley Shiatsu massagekussen met verwarmingsfunctie, Met 3D-roterende massagekoppen</h3>
+    <div class="rate"><b aria-hidden="true">★★★★☆</b> 4,3 · 3.440 reviews</div>
+    <div class="prices"><span class="now">€34,29</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0BFZP3J3G?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0BFZP3J3G.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="audio" data-disc="52" data-price="104.99" data-rating="0" data-rank="20" data-q="amazon echo show 8, kleurrijk hd-scherm van 8, grafiet" style="--i:12">
+  <div class="sticker"><small>Deal</small>-52%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61wl9r6y+vL._AC_SL1000_.jpg" alt="Amazon Echo Show 8, kleurrijk HD-scherm van 8, Grafiet" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Audio</div>
+    <h3>Amazon Echo Show 8, kleurrijk HD-scherm van 8, Grafiet</h3>
+    
+    <div class="prices"><span class="now">€104,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0DTQF1MQT?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0DTQF1MQT.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="48" data-price="61.99" data-rating="0" data-rank="21" data-q="echo show 5, slim scherm en wekker met beter geluid, cloud blue" style="--i:12">
+  <div class="sticker"><small>Deal</small>-48%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51u7P7NKlgL._AC_SL1000_.jpg" alt="Echo Show 5, Slim scherm en wekker met beter geluid, Cloud Blue" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>Echo Show 5, Slim scherm en wekker met beter geluid, Cloud Blue</h3>
+    
+    <div class="prices"><span class="now">€61,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B09B2R276Z?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B09B2R276Z.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="47" data-price="67" data-rating="0" data-rank="22" data-q="manfrotto 143n magic arm braccetto con frizione variabile a leva, in alluminio, nero" style="--i:12">
+  <div class="sticker"><small>Deal</small>-47%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/51guOHloh7L._AC_SL1000_.jpg" alt="Manfrotto 143N Magic Arm Braccetto con Frizione Variabile a Leva, in Alluminio, Nero" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>Manfrotto 143N Magic Arm Braccetto con Frizione Variabile a Leva, in Alluminio, Nero</h3>
+    
+    <div class="prices"><span class="now">€67,00</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B00281TWTY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B00281TWTY.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="40" data-price="8.99" data-rating="0" data-rank="23" data-q="trust velora id-kaartlezer eid/dnie 4.0 / edowod/cie, usb-c &amp; usb-a" style="--i:12">
+  <div class="sticker"><small>Deal</small>-40%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/610iqiVzr9L._AC_SL1000_.jpg" alt="Trust Velora ID-kaartlezer eID/DNIe 4.0 / eDowod/CIE, USB-C &amp; USB-A" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>Trust Velora ID-kaartlezer eID/DNIe 4.0 / eDowod/CIE, USB-C &amp; USB-A</h3>
+    
+    <div class="prices"><span class="now">€8,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0H6GGGWNK?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0H6GGGWNK.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="keuken" data-disc="40" data-price="59.23" data-rating="0" data-rank="24" data-q="nespresso de&#39;longhi essenza mini koffiezetapparaat met capsules" style="--i:12">
+  <div class="sticker"><small>Deal</small>-40%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61H1c-iG-qL._AC_SL1000_.jpg" alt="Nespresso De&#39;Longhi Essenza Mini koffiezetapparaat met capsules" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Keuken</div>
+    <h3>Nespresso De&#39;Longhi Essenza Mini koffiezetapparaat met capsules</h3>
+    
+    <div class="prices"><span class="now">€59,23</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B07FM9ZQ4B?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B07FM9ZQ4B.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="34" data-price="19.9" data-rating="0" data-rank="25" data-q="dreamzie dekbed, van microvezel, getemperd dekbed met polyestervulling voor 4 seizoenen" style="--i:12">
+  <div class="sticker"><small>Deal</small>-34%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/713lfskPP+L._AC_SL1000_.jpg" alt="Dreamzie Dekbed, van microvezel, getemperd dekbed met polyestervulling voor 4 seizoenen" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>Dreamzie Dekbed, van microvezel, getemperd dekbed met polyestervulling voor 4 seizoenen</h3>
+    
+    <div class="prices"><span class="now">€19,90</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0D4MFR51C?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0D4MFR51C.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="33" data-price="66.89" data-rating="0" data-rank="26" data-q="hapfish 2 stuks led-tafellampen, draadloos, 5000 mah, oplaadbaar, draagbaar" style="--i:12">
+  <div class="sticker"><small>Deal</small>-33%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81LBlLg+5-L._AC_SL1000_.jpg" alt="Hapfish 2 stuks led-tafellampen, draadloos, 5000 mAh, oplaadbaar, draagbaar" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>Hapfish 2 stuks led-tafellampen, draadloos, 5000 mAh, oplaadbaar, draagbaar</h3>
+    
+    <div class="prices"><span class="now">€66,89</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0FN3TSGXQ?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0FN3TSGXQ.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="verzorging" data-disc="30" data-price="69.63" data-rating="0" data-rank="27" data-q="woltu make-uptafel met led-spiegel, make-uptafel met 2 laden en 4 legplanken" style="--i:12">
+  <div class="sticker"><small>Deal</small>-30%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61fogE80hWL._AC_SL1000_.jpg" alt="WOLTU Make-uptafel met led-spiegel, make-uptafel met 2 laden en 4 legplanken" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Verzorging</div>
+    <h3>WOLTU Make-uptafel met led-spiegel, make-uptafel met 2 laden en 4 legplanken</h3>
+    
+    <div class="prices"><span class="now">€69,63</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0BN8672KQ?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0BN8672KQ.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tech" data-disc="30" data-price="174.98" data-rating="0" data-rank="28" data-q="usb c, snellader, 6 poorten" style="--i:12">
+  <div class="sticker"><small>Deal</small>-30%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/713u9WoQenL._AC_SL1000_.jpg" alt="USB C, snellader, 6 poorten" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tech</div>
+    <h3>USB C, snellader, 6 poorten</h3>
+    
+    <div class="prices"><span class="now">€174,98</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0DL5BKJKH?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0DL5BKJKH.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="28" data-price="54.33" data-rating="0" data-rank="29" data-q="bedlore matrasbeschermer, gewatteerd, voor tweepersoonsbed, van bamboe-viscose" style="--i:12">
+  <div class="sticker"><small>Deal</small>-28%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81MUwp-8LpL._AC_SL1000_.jpg" alt="BEDLORE Matrasbeschermer, gewatteerd, voor tweepersoonsbed, van bamboe-viscose" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>BEDLORE Matrasbeschermer, gewatteerd, voor tweepersoonsbed, van bamboe-viscose</h3>
+    
+    <div class="prices"><span class="now">€54,33</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0FSS7P2VD?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0FSS7P2VD.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="wonen" data-disc="26" data-price="367.55" data-rating="0" data-rank="30" data-q="xbro hoekbank in l-vorm, 3-zitsbank met chaise longue links en kussens, meridine links" style="--i:12">
+  <div class="sticker"><small>Deal</small>-26%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81BvrY2U-yL._AC_SL1000_.jpg" alt="Xbro Hoekbank in L-vorm, 3-zitsbank met chaise longue links en kussens, Meridine links" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Wonen</div>
+    <h3>Xbro Hoekbank in L-vorm, 3-zitsbank met chaise longue links en kussens, Meridine links</h3>
+    
+    <div class="prices"><span class="now">€367,55</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0FY65978T?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0FY65978T.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="26" data-price="36.29" data-rating="0" data-rank="31" data-q="philips water ontap kraanfilter microfiltratie met digitaal display" style="--i:12">
+  <div class="sticker"><small>Deal</small>-26%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71KnEekIvsL._AC_SL1000_.jpg" alt="Philips Water Ontap Kraanfilter microfiltratie met digitaal display" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>Philips Water Ontap Kraanfilter microfiltratie met digitaal display</h3>
+    
+    <div class="prices"><span class="now">€36,29</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0CW68Q6GR?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0CW68Q6GR.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="23" data-price="46.16" data-rating="0" data-rank="32" data-q="tixmtry wandklok, vintage, metaal, stil, decoratie, woonkamer, keuken" style="--i:12">
+  <div class="sticker"><small>Deal</small>-23%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71kopaYWEaL._AC_SL1000_.jpg" alt="Tixmtry Wandklok, vintage, metaal, stil, decoratie, woonkamer, keuken" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>Tixmtry Wandklok, vintage, metaal, stil, decoratie, woonkamer, keuken</h3>
+    
+    <div class="prices"><span class="now">€46,16</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0FPFCGVXC?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0FPFCGVXC.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="dier" data-disc="23" data-price="84.86" data-rating="0" data-rank="33" data-q="globlazer krabpaal xxl 204 cm f80, toren met 3 zitstokken, 2 holtes" style="--i:12">
+  <div class="sticker"><small>Deal</small>-23%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81saGFIATNL._AC_SL1000_.jpg" alt="Globlazer Krabpaal XXL 204 cm F80, toren met 3 zitstokken, 2 holtes" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Huisdieren</div>
+    <h3>Globlazer Krabpaal XXL 204 cm F80, toren met 3 zitstokken, 2 holtes</h3>
+    
+    <div class="prices"><span class="now">€84,86</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0F6L1NK3T?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0F6L1NK3T.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="tuin" data-disc="23" data-price="61.89" data-rating="0" data-rank="34" data-q="2 x 18 v 5, 5 ah vervangende batterijen met dc18rc lader voor makita 18 v" style="--i:12">
+  <div class="sticker"><small>Deal</small>-23%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71MQZL3LokL._AC_SL1000_.jpg" alt="2 x 18 V 5, 5 Ah vervangende batterijen met DC18RC lader voor Makita 18 V" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Tuin &amp; klussen</div>
+    <h3>2 x 18 V 5, 5 Ah vervangende batterijen met DC18RC lader voor Makita 18 V</h3>
+    
+    <div class="prices"><span class="now">€61,89</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0D8F68NDY?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0D8F68NDY.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="kerst" data-disc="22" data-price="271.51" data-rating="0" data-rank="35" data-q="jamara 402899 elke mercedes-amg gt3 1:8 oranje 2" style="--i:12">
+  <div class="sticker"><small>Deal</small>-22%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71xBDRX7DCL._AC_SL1000_.jpg" alt="JAMARA 402899 ELKE Mercedes-AMG GT3 1:8 Oranje 2" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Kerst &amp; cadeaus</div>
+    <h3>JAMARA 402899 ELKE Mercedes-AMG GT3 1:8 Oranje 2</h3>
+    
+    <div class="prices"><span class="now">€271,51</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0GS9G9QBN?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0GS9G9QBN.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="22" data-price="11.72" data-rating="0" data-rank="36" data-q="canshn magnetische hoes compatibel met iphone 11, vierkante randen" style="--i:12">
+  <div class="sticker"><small>Deal</small>-22%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61KeaMQdGKL._AC_SL1000_.jpg" alt="CANSHN Magnetische hoes compatibel met iPhone 11, vierkante randen" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>CANSHN Magnetische hoes compatibel met iPhone 11, vierkante randen</h3>
+    
+    <div class="prices"><span class="now">€11,72</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0CPLSGL3B?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0CPLSGL3B.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="huishouden" data-disc="21" data-price="236.07" data-rating="0" data-rank="37" data-q="rowenta x-force flex 12.60 accustofzuiger, 150 aw" style="--i:12">
+  <div class="sticker"><small>Deal</small>-21%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/81baO3-hD+L._AC_SL1000_.jpg" alt="Rowenta X-Force Flex 12.60 Accustofzuiger, 150 AW" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Huishouden</div>
+    <h3>Rowenta X-Force Flex 12.60 Accustofzuiger, 150 AW</h3>
+    
+    <div class="prices"><span class="now">€236,07</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0BY9624WS?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0BY9624WS.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="overig" data-disc="20" data-price="18.95" data-rating="0" data-rank="38" data-q="biodance 60 stuks collageenpeptide hydrogel patches onder de ogen" style="--i:12">
+  <div class="sticker"><small>Deal</small>-20%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/61jB74Wpd5L._AC_SL1000_.jpg" alt="BIODANCE 60 stuks collageenpeptide hydrogel patches onder de ogen" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Overig</div>
+    <h3>BIODANCE 60 stuks collageenpeptide hydrogel patches onder de ogen</h3>
+    
+    <div class="prices"><span class="now">€18,95</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0GD6R7CFJ?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0GD6R7CFJ.html">Meer info</a>
+  </div>
+</article>
+<article class="card" data-cat="dier" data-disc="20" data-price="189.99" data-rating="0" data-rank="39" data-q="ellenpent zelfreinigende kattenbakvulling, gesloten, xl, anti-knijpen, zonder schillen" style="--i:12">
+  <div class="sticker"><small>Deal</small>-20%</div>
+  <div class="img"><img loading="lazy" src="https://m.media-amazon.com/images/I/71etug1eulL._AC_SL1000_.jpg" alt="Ellenpent Zelfreinigende kattenbakvulling, gesloten, XL, anti-knijpen, Zonder schillen" width="400" height="400"></div>
+  <div class="body">
+    <div class="cat">Huisdieren</div>
+    <h3>Ellenpent Zelfreinigende kattenbakvulling, gesloten, XL, anti-knijpen, Zonder schillen</h3>
+    
+    <div class="prices"><span class="now">€189,99</span></div>
+    <a class="go stretch" href="https://www.amazon.com.be/dp/B0F6717829?tag=bestdealzz0ab-21" target="_blank" rel="nofollow sponsored noopener">Naar Amazon</a>
+    <a class="info" href="d/B0F6717829.html">Meer info</a>
+  </div>
+</article>
+  </div>
+  <div id="empty" class="empty" hidden><strong>Niets gevonden</strong>Probeer een ander woord of een andere categorie.<br><button id="reset" type="button">Toon alle deals</button></div>
+  <div class="why">
+    <div><span class="n">1</span><h3>Korting van Amazon zelf</h3><p>Elke deal komt van de officiële dealpagina van Amazon België, met de korting die Amazon zelf toont.</p></div>
+    <div><span class="n">2</span><h3>Altijd vers</h3><p>De lijst ververst zich elke 6 uur. Verlopen deals verdwijnen vanzelf binnen een dag.</p></div>
+    <div><span class="n">3</span><h3>Gewoon bij Amazon</h3><p>Je bestelt en betaalt bij Amazon.com.be, met hun levering, retour en garantie. Je betaalt niets extra.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="./">Best Deal<b>zz</b></a>
+  <p>Best Dealzz zoekt automatisch de beste kortingen op Amazon België. Wij verkopen zelf niets: je bestelt en betaalt bij Amazon, met hun levering, retour en garantie.</p>
+  <p>#advertentie · Als Amazon-partner verdient Best Dealzz aan kwalificerende aankopen. Jij betaalt daar niets extra voor.</p>
+  <p>Prijzen en beschikbaarheid gelden op het moment van bijwerken (8 december om 15:54) en kunnen veranderen. De prijs op Amazon op het moment van aankoop telt.</p>
+  <p>Volg de nieuwste deals op <a href="https://www.instagram.com/best_dealzz_/" rel="noopener" target="_blank">Instagram @best_dealzz_</a>.</p>
+</div></footer>
+<script>(()=>{const g=document.getElementById('deals');if(!g)return;const cards=[...g.children],q=document.getElementById('q'),s=document.getElementById('sort'),chips=[...document.querySelectorAll('.chip')],empty=document.getElementById('empty'),count=document.getElementById('count'),reels=document.getElementById('reels');let cat=(location.hash.match(/cat=([a-z]+)/)||[])[1]||'all';const n=(c,k)=>parseFloat(c.dataset[k])||0;const by={pop:(a,b)=>n(a,'rank')-n(b,'rank'),disc:(a,b)=>n(b,'disc')-n(a,'disc'),price:(a,b)=>(n(a,'price')||1e9)-(n(b,'price')||1e9),rating:(a,b)=>n(b,'rating')-n(a,'rating')};function sort(){cards.sort(by[s.value]||by.pop).forEach(c=>g.appendChild(c))}function filter(){const t=(q&&q.value||'').trim().toLowerCase();let k=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.dataset.q.includes(t));c.hidden=!ok;if(ok)k++});chips.forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===cat)));empty.hidden=k>0;count.textContent=k+(k===1?' deal':' deals');if(reels)reels.hidden=cat!=='all'||!!t}chips.forEach(ch=>ch.addEventListener('click',()=>{cat=ch.dataset.cat;history.replaceState(null,'',cat==='all'?location.pathname:'#cat='+cat);filter()}));q&&q.addEventListener('input',filter);s.addEventListener('change',sort);document.getElementById('reset').addEventListener('click',()=>{cat='all';if(q)q.value='';filter()});filter()})();</script>
 </body>
 </html>
